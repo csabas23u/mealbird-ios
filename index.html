@@ -343,7 +343,7 @@ body.shopmode .shopbar{background:var(--card-high)}
 </head><body>
 <header><div class="logo">
 <svg width="46" height="46" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#19b8a6"/><ellipse cx="22" cy="27" rx="11" ry="9" fill="#ffffff"/><circle cx="31" cy="18" r="6.5" fill="#ffffff"/><circle cx="33.5" cy="16.5" r="1.6" fill="#0b2239"/><path d="M37 18 L43 20 L37 22 Z" fill="#ffc857"/><path d="M28 12 q2-4 6-4" stroke="#ffffff" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>
-<div><h1>MiFőMa<span class="badge gold">csirke, hal és sertés</span><span class="badge">iOS v0.1.0</span></h1>
+<div><h1>MiFőMa<span class="badge gold">csirke, hal és sertés</span><span class="badge">iOS v0.1.1</span></h1>
 <p>Heti étrend magyar nagyboltokkal · húsból csirke, hal és sertés · szigorúan glutén- és tojásmentes · tej csak nevesített, KIVÉTEL-jelölt A2-termékekben · privát használatra</p></div>
 <button class="aijump" id="tobbBtn" type="button">Több</button><a class="aijump" href="#aiCard">AI (Gemini)</a>
 </div></header>
@@ -4086,7 +4086,7 @@ if(autoChk){
  else{autoChk.checked=true;autoChk.disabled=true;}
  autoChk.addEventListener('change',function(){if(window.AndroidBridge&&AndroidBridge.setAutoUpdateEnabled){try{AndroidBridge.setAutoUpdateEnabled(!!autoChk.checked);}catch(e){}}});
 }
-document.getElementById('ver').textContent=(window.AndroidBridge&&AndroidBridge.version)?"v"+AndroidBridge.version():"iOS v0.1.0";
+document.getElementById('ver').textContent=(window.AndroidBridge&&AndroidBridge.version)?"v"+AndroidBridge.version():"iOS v0.1.1";
 if(window.AndroidBridge&&AndroidBridge.checkUpdate)setTimeout(function(){AndroidBridge.checkUpdate()},1500);
 setInterval(function(){if(window.AndroidBridge&&AndroidBridge.checkUpdate&&document.visibilityState==="visible")AndroidBridge.checkUpdate()},6*3600*1000);
 </script>
