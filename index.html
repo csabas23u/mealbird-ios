@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="hu"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Mealbird Privát – csirke, hal és sertés</title>
+<title>MiFőMa – csirke, hal és sertés</title>
 <script src="./ios-bridge.js"></script>
 <style>
 
-/* ===== Mealbird Privát v2.1 – Material Design 3 (Android) tervezési rendszer =====
-   Tervező: Mealbird Android UI/UX Tervező (ID 96) · Implementáció: Mealbird Android Fejlesztő I–II (ID 95, 97)
+/* ===== MiFőMa v2.1 – Material Design 3 (Android) tervezési rendszer =====
+   Tervező: MiFőMa Android UI/UX Tervező (ID 96) · Implementáció: MiFőMa Android Fejlesztő I–II (ID 95, 97)
    Paletta: sötétkék/türkiz/fehér (pink/lila tilos) · 8dp térközrács · min. 48dp érintési cél */
 :root{
  --bg:#081826;--bg2:#0a1f33;
@@ -338,12 +338,12 @@ body.shopmode .shopbar{background:var(--card-high)}
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Mealbird">
+<meta name="apple-mobile-web-app-title" content="MiFőMa">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 </head><body>
 <header><div class="logo">
 <svg width="46" height="46" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#19b8a6"/><ellipse cx="22" cy="27" rx="11" ry="9" fill="#ffffff"/><circle cx="31" cy="18" r="6.5" fill="#ffffff"/><circle cx="33.5" cy="16.5" r="1.6" fill="#0b2239"/><path d="M37 18 L43 20 L37 22 Z" fill="#ffc857"/><path d="M28 12 q2-4 6-4" stroke="#ffffff" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>
-<div><h1>Mealbird Privát<span class="badge gold">csirke, hal és sertés</span><span class="badge">iOS v0.1.0</span></h1>
+<div><h1>MiFőMa<span class="badge gold">csirke, hal és sertés</span><span class="badge">iOS v0.1.0</span></h1>
 <p>Heti étrend magyar nagyboltokkal · húsból csirke, hal és sertés · szigorúan glutén- és tojásmentes · tej csak nevesített, KIVÉTEL-jelölt A2-termékekben · privát használatra</p></div>
 <button class="aijump" id="tobbBtn" type="button">Több</button><a class="aijump" href="#aiCard">AI (Gemini)</a>
 </div></header>
@@ -1536,7 +1536,7 @@ function askGeminiAi(){
  if(!cands.length){ if(b) b.textContent='A kiválasztásodra most nincs készíthető receptjelölt – válassz több alapanyagot vagy húst, és próbáld újra.'; return; }
  geminiCandIds=cands.map(x=>x.id);
  const lines=cands.map(x=>x.id+' | '+x.nev+' | '+(x.tipus==='ebed'?'ebéd':x.tipus==='vacsora'?'vacsora':'reggeli')+' | '+x.ido+' perc | módok: '+recipeModes(x).map(m=>MODE_LABEL[m]).join(', '));
- const prompt='Mealbird receptjavaslat. Az alábbi, az app által már minden kritériumszűrőn átengedett receptek közül válassz ki legfeljebb 3-at, amelyek a legjobban illenek egy változatos heti tervbe, és mindegyikhez írj egy rövid (legfeljebb 12 szavas) magyar indoklást. Csak a listában szereplő azonosítókat használhatod. A válasz kizárólag érvényes JSON legyen, minden más szöveg nélkül, ebben a formában: {"valasztas":[{"id":"<azonosító>","indok":"<rövid indoklás>"}]}\n\nJelöltek:\n'+lines.join('\n');
+ const prompt='MiFőMa receptjavaslat. Az alábbi, az app által már minden kritériumszűrőn átengedett receptek közül válassz ki legfeljebb 3-at, amelyek a legjobban illenek egy változatos heti tervbe, és mindegyikhez írj egy rövid (legfeljebb 12 szavas) magyar indoklást. Csak a listában szereplő azonosítókat használhatod. A válasz kizárólag érvényes JSON legyen, minden más szöveg nélkül, ebben a formában: {"valasztas":[{"id":"<azonosító>","indok":"<rövid indoklás>"}]}\n\nJelöltek:\n'+lines.join('\n');
  aiAskStart=Date.now();
  if(b) b.textContent='Gemini kérés elküldve… a válasz az interneten át érkezik, ez néhány másodperc lehet – ne zárd be az appot.';
  const wishEl=document.getElementById('aiWish');
@@ -1595,7 +1595,7 @@ function sefBuildPrompt(userText){
  const ctx=sefContextText();
  const meatIds=Object.keys(DATA.csirkek).concat(Object.keys(DATA.halak), Object.keys(DATA.sertesek)).join(', ');
  const hist=sefChat.slice(-6).map(m=>(m.r==='u'?'Felhasznalo: ':'AI sef: ')+m.t).join('\n');
- return 'Te a Mealbird app AI sefje vagy. Magyarul valaszolj, roviden es segitokészen.\n'
+ return 'Te a MiFőMa app AI sefje vagy. Magyarul valaszolj, roviden es segitokészen.\n'
  +'SZIGORU SZABALYOK: csak az alabbi, az app altal mar kriteriumszurt RECEPTJELOLTEKROL beszelhetsz, az azonositojukkal. Uj receptet, alapanyagot vagy allergen-allitast NEM talalhatsz ki. Minden recept a szigoru gluten-, tojas- es tejmentes rend szerint keszult (az esetleges A2-kivetelt az app kulon jeloli).\n'
  +'KONTEXTUS: kivalasztott husok: '+ctx.meats+'; elkeszitesi modok: '+ctx.modes+'; idokeret: '+(selTimeMax?('max. '+selTimeMax+' perc'):'barmennyi')+'; kamra keszlet: '+(ctx.pan||'ures')+'; heti terv: '+ctx.planTxt+'.\n'
  +'RECEPTJELOLTEK (id | nev | tipus | mod | perc | fo hozzavalok):\n'
@@ -1700,7 +1700,7 @@ function customCatalogText(){
  return Object.keys(DATA.alapanyagok).map(k=>{ const ing=DATA.alapanyagok[k]; let f=''; if(ing.hus) f+=' [hus:'+ing.hus+']'; if(ing.kivetel) f+=' [A2-KIVETEL tejtermek]'; else if(ing.tej) f+=' [TEJ - TILTOTT]'; if(ing.nyomokban) f+=' [nyomokban-tej lehet]'; return k+' | '+ing.nev+' | '+ing.egyseg+f; }).join('\n');
 }
 function customBuildPrompt(idea, pasted){
- return 'Te a Mealbird app recepttervezoje vagy. A feladat: keszits EGY receptet az app ellenorzott alapanyag-katalogusabol, vagy alakits at egy bemasolt receptet ugyanerre a katalogusra.\n'
+ return 'Te a MiFőMa app recepttervezoje vagy. A feladat: keszits EGY receptet az app ellenorzott alapanyag-katalogusabol, vagy alakits at egy bemasolt receptet ugyanerre a katalogusra.\n'
  +'SZIGORU SZABALYOK: csak a katalogusban szereplo alapanyag-kulcsokat hasznalhatod; a recept a szigoru gluten-, tojas- es tejmentes rendbe illeszkedjen (az A2-KIVETEL jelolesu tejtermek megengedettek); a mennyisegek 1 fore szolnak, az alapanyag egysegeben; legalabb 3 lepes kell, minden lepeshez becsult idovel (perc).\n'
  +'KATALOGUS (kulcs | nev | egyseg [jelzes]):\n'+customCatalogText()
  +'\nFELADAT: '+(pasted?('Alakitsd at ezt a bemasolt receptet a katalogusra:\n'+pasted):('Keszits receptet ebbol az otletbol: '+idea))
@@ -3149,7 +3149,7 @@ function shareTextOut(text){
 function buildListText(){
  if(!lastPlan) return '';
  const ld=computeListData(lastPlan.days,lastPlan.persons);
- let out='Bevásárlólista – Mealbird ('+store().nev+')\nVégösszeg: '+ld.checkoutActual.toLocaleString('hu-HU')+' Ft\n';
+ let out='Bevásárlólista – MiFőMa ('+store().nev+')\nVégösszeg: '+ld.checkoutActual.toLocaleString('hu-HU')+' Ft\n';
  aisleOrderForStore().filter(s=>ld.byAisle[s]).forEach(s=>{ const items=ld.byAisle[s].filter(it=>it.packs>0); if(!items.length) return; out+='\n'+s+':\n'+items.map(it=>'• '+it.nev+': '+it.packs+' csomag ('+it.csomag+' '+it.egyseg+'/csomag) – '+Math.round(it.ar).toLocaleString('hu-HU')+' Ft').join('\n')+'\n'; });
  const home=[]; for(const s in ld.byAisle) ld.byAisle[s].forEach(it=>{ if(it.packs===0) home.push(it.nev); });
  if(home.length) out+='\nOtthon megvan (nem kell venni): '+home.join(', ')+'\n';
@@ -3158,7 +3158,7 @@ function buildListText(){
 }
 function buildPlanText(){
  if(!lastPlan) return '';
- let out='Heti terv – Mealbird ('+lastPlan.persons+' főre, bolt: '+store().nev+')\n';
+ let out='Heti terv – MiFőMa ('+lastPlan.persons+' főre, bolt: '+store().nev+')\n';
  lastPlan.days.forEach(d=>{ const L=(Array.isArray(d.variants)&&d.variants.length>1&&typeof d.choice==='number')?' ('+'ABC'[d.choice]+' menü)':''; out+='\n'+d.nap+L+':\n• Reggeli: '+recipe(d.reggeli).nev+'\n• Ebéd: '+recipe(d.ebed).nev+'\n• Vacsora: '+recipe(d.vacsora).nev+'\n'; });
  if(extraMeals.length) out+='\nPlusz főzések: '+extraMeals.map(id=>{ const r=recipe(id); return r?r.nev:id; }).join(', ')+'\n';
  return out;
@@ -3455,7 +3455,7 @@ function collectBackup(){
    budget:document.getElementById('budget').value, persons:document.getElementById('persons').value, plan:lastPlan}};
 }
 function applyBackup(b){
- if(!b || b.app!=='MealbirdHU' || !b.state) { alert('Ez nem Mealbird biztonsági mentés.'); return false; }
+ if(!b || b.app!=='MealbirdHU' || !b.state) { alert('Ez nem MiFőMa biztonsági mentés.'); return false; }
  const s=b.state;
  storeId=s.store||'lidl'; checked=s.checked||{}; devChoice=s.dev||'auto';
  /* v2.8/v2.10: kezi arak visszaallitasa – csak letezo boltra es
@@ -3556,7 +3556,7 @@ function renderBackupStatus(msg){
 }
 async function downloadBackup(){
  const b=collectBackup(); const text=JSON.stringify(b,null,2); const name='mealbird-mentes-'+b.ts.slice(0,10)+'.json';
- if(window.showSaveFilePicker){ try{ const h=await showSaveFilePicker({suggestedName:name, types:[{description:'Mealbird biztonsági mentés', accept:{'application/json':['.json']}}]}); const w=await h.createWritable(); await w.write(text); await w.close(); renderBackupStatus('Mentés fájlba kész: '+name); return; }catch(e){ if(e && e.name==='AbortError') return; } }
+ if(window.showSaveFilePicker){ try{ const h=await showSaveFilePicker({suggestedName:name, types:[{description:'MiFőMa biztonsági mentés', accept:{'application/json':['.json']}}]}); const w=await h.createWritable(); await w.write(text); await w.close(); renderBackupStatus('Mentés fájlba kész: '+name); return; }catch(e){ if(e && e.name==='AbortError') return; } }
  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([text],{type:'application/json'})); a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),4000);
  renderBackupStatus('Mentés letöltve: '+name);
 }
@@ -3667,7 +3667,7 @@ function priceAiAsk(){
  const sig = priceSignals(); if(!sig.length) return;
  const facts = sig.map(s => DATA.alapanyagok[s.k].nev + ': most ' + s.last + ' Ft/csomag, korabbi atlag ' + s.avg + ' Ft, csokkenes ' + s.drop + '%' + (s.low ? ', a kamraban fogytan van' : '')).join('; ');
  aiPendingMode = 'priceai'; if(st) st.textContent = 'A Gemini magyarázatot készít…'; if(rs) rs.innerHTML = '';
- try{ AndroidBridge.geminiAsk('Mealbird arnaplo-magyarazat. Kizarolag az alabbi, az app altal a felhasznalo sajat rogzitett araibol szamolt tenyekrol irj egy rovid (legfeljebb 40 szavas) magyar magyarazatot, miert erdemes ezekbol most betarazni. Uj szamot, arat vagy termeket NE talalj ki. A valasz kizarolag ervenyes JSON legyen: {"szoveg":"..."}\nTENYEK: ' + facts); }
+ try{ AndroidBridge.geminiAsk('MiFőMa arnaplo-magyarazat. Kizarolag az alabbi, az app altal a felhasznalo sajat rogzitett araibol szamolt tenyekrol irj egy rovid (legfeljebb 40 szavas) magyar magyarazatot, miert erdemes ezekbol most betarazni. Uj szamot, arat vagy termeket NE talalj ki. A valasz kizarolag ervenyes JSON legyen: {"szoveg":"..."}\nTENYEK: ' + facts); }
  catch(e){ aiPendingMode = ''; if(st) st.textContent = 'A kérés nem indult el ezen az eszközön.'; }
 }
 function handlePriceAiResult(text){
@@ -3718,7 +3718,7 @@ function dailyAsk(){
  dailyCandIds = pool.map(x => x.id);
  const ctx = sefContextText();
  const lines = pool.map(x => x.id + ' | ' + x.nev + ' | ' + x.tipus + ' | ' + x.ido + ' perc | kamrabol hianyzik: ' + pantryMatch(x).missing.length + ' hozzavalo');
- const prompt = 'Mealbird napi dontes: mit fozzon a felhasznalo MA? Az alabbi, az app altal mar minden kriteriumszuron atengedett receptek kozul valassz ki PONTOSAN EGYET a mai napra, a kontextus alapjan (kamrakeszlet, szokasok, idokeret), es adj rovid (legfeljebb 16 szavas) magyar indoklast. Csak a listaban szereplo azonositot hasznalhatod. A valasz kizarolag ervenyes JSON legyen: {"id":"<azonosito>","indok":"<indoklas>"}\nKONTEXTUS: kamra: ' + (ctx.pan || 'ures') + '; idokeret: ' + (selTimeMax ? ('max. ' + selTimeMax + ' perc') : 'barmennyi') + '; kivalasztott husok: ' + ctx.meats + '.\nJELOLTEK:\n' + lines.join('\n');
+ const prompt = 'MiFőMa napi dontes: mit fozzon a felhasznalo MA? Az alabbi, az app altal mar minden kriteriumszuron atengedett receptek kozul valassz ki PONTOSAN EGYET a mai napra, a kontextus alapjan (kamrakeszlet, szokasok, idokeret), es adj rovid (legfeljebb 16 szavas) magyar indoklast. Csak a listaban szereplo azonositot hasznalhatod. A valasz kizarolag ervenyes JSON legyen: {"id":"<azonosito>","indok":"<indoklas>"}\nKONTEXTUS: kamra: ' + (ctx.pan || 'ures') + '; idokeret: ' + (selTimeMax ? ('max. ' + selTimeMax + ' perc') : 'barmennyi') + '; kivalasztott husok: ' + ctx.meats + '.\nJELOLTEK:\n' + lines.join('\n');
  dailyBusy = true; aiPendingMode = 'daily'; renderTodayCard();
  try{ AndroidBridge.geminiAsk(prompt); }
  catch(e){ aiPendingMode = ''; dailyBusy = false; dailyLocalPick(pool, 'Helyi döntés: az AI-kérés nem indult el, ezért az app saját sorrendje döntött.'); renderTodayCard(); }
@@ -3790,7 +3790,7 @@ function partnerSend(){
  if(!geminiConfigured()){ sefPush('s', 'A beolvasás most nem indítható: a beépített kulcs állapota nem érhető el.'); renderSefChat(); return; }
  sefPush('u', 'Párod kívánsága: ' + text);
  const meatIds = Object.keys(DATA.csirkek).concat(Object.keys(DATA.halak), Object.keys(DATA.sertesek)).join(', ');
- const prompt = 'A Mealbird appban a felhasznalo PARJANAK uzenetet kell modositasi tervezette alakitanod.\nPAR UZENETE: "' + text.replace(/"/g, '') + '"\nA terv csak SZUROJAVASLAT lehet (a felhasznalo hagyja jova; szurot nem lazithat, uj szabalyt nem talalhat ki). A szuroJavaslat alakja: {"husok":["hus-azonosito"],"modok":["mod-azonosito"],"maxIdo":30} - barmelyik mezo elhagyhato; ha az uzenetbol nem kovetkezik szurovel kifejezheto valtozas, a szuroJavaslat legyen null. Ervenyes hus-azonositok: ' + meatIds + '. Ervenyes mod-azonositok: ' + ALL_MODES.join(', ') + '. Ervenyes maxIdo ertekek: ' + TIME_OPTIONS.join(', ') + '.\nVALASZFORMATUM: pontosan egy JSON-objektum, semmi mas: {"szuroJavaslat":null,"megjegyzes":"rovid magyar osszefoglalo arrol, mit ertettel meg; ha a keres naphoz kotott vagy szurovel nem kifejezheto reszt tartalmaz, azt itt oszinten jelezd"}.';
+ const prompt = 'A MiFőMa appban a felhasznalo PARJANAK uzenetet kell modositasi tervezette alakitanod.\nPAR UZENETE: "' + text.replace(/"/g, '') + '"\nA terv csak SZUROJAVASLAT lehet (a felhasznalo hagyja jova; szurot nem lazithat, uj szabalyt nem talalhat ki). A szuroJavaslat alakja: {"husok":["hus-azonosito"],"modok":["mod-azonosito"],"maxIdo":30} - barmelyik mezo elhagyhato; ha az uzenetbol nem kovetkezik szurovel kifejezheto valtozas, a szuroJavaslat legyen null. Ervenyes hus-azonositok: ' + meatIds + '. Ervenyes mod-azonositok: ' + ALL_MODES.join(', ') + '. Ervenyes maxIdo ertekek: ' + TIME_OPTIONS.join(', ') + '.\nVALASZFORMATUM: pontosan egy JSON-objektum, semmi mas: {"szuroJavaslat":null,"megjegyzes":"rovid magyar osszefoglalo arrol, mit ertettel meg; ha a keres naphoz kotott vagy szurovel nem kifejezheto reszt tartalmaz, azt itt oszinten jelezd"}.';
  aiPendingMode = 'partner'; renderSefChat();
  try{ AndroidBridge.geminiAsk(prompt); }
  catch(e){ aiPendingMode = ''; sefPush('s', 'A beolvasás nem indult el ezen az eszközön.'); renderSefChat(); }
@@ -3814,7 +3814,7 @@ function workshopSend(){
  if(!geminiConfigured()){ workshopMsg = 'A Receptműhely most nem indítható: a beépített kulcs állapota nem érhető el.'; renderCustom(); return; }
  workshopBusy = true; workshopMsg = ''; renderCustom();
  aiPendingMode = 'workshop';
- const prompt = 'Te a Mealbird app Receptmuhelye vagy. Keszits HAROM kulonbozo, uj recepttervezetet KIZAROLAG az app ellenorzott alapanyag-katalogusabol.\nSZIGORU SZABALYOK: csak a katalogusban szereplo alapanyag-kulcsokat hasznalhatod; minden recept a szigoru gluten-, tojas- es tejmentes rendbe illeszkedjen (az A2-KIVETEL jelolesu tejtermek megengedettek); a mennyisegek 1 fore szolnak, az alapanyag egysegeben; receptenkent legalabb 3 lepes, minden lepeshez becsult idovel (perc); a harom recept legyen valtozatos.\nKATALOGUS (kulcs | nev | egyseg [jelzes]):\n' + customCatalogText() + '\nVALASZFORMATUM: pontosan egy JSON-objektum, semmi mas: {"tervezetek":[{"nev":"...","tipus":"ebed","modok":["sutes"],"hozzavalok":{"kulcs":150},"lepesek":[{"szoveg":"...","perc":10}]}]}. Ervenyes tipus: reggeli, ebed, vacsora. Ervenyes modok: ' + ALL_MODES.join(', ') + '.';
+ const prompt = 'Te a MiFőMa app Receptmuhelye vagy. Keszits HAROM kulonbozo, uj recepttervezetet KIZAROLAG az app ellenorzott alapanyag-katalogusabol.\nSZIGORU SZABALYOK: csak a katalogusban szereplo alapanyag-kulcsokat hasznalhatod; minden recept a szigoru gluten-, tojas- es tejmentes rendbe illeszkedjen (az A2-KIVETEL jelolesu tejtermek megengedettek); a mennyisegek 1 fore szolnak, az alapanyag egysegeben; receptenkent legalabb 3 lepes, minden lepeshez becsult idovel (perc); a harom recept legyen valtozatos.\nKATALOGUS (kulcs | nev | egyseg [jelzes]):\n' + customCatalogText() + '\nVALASZFORMATUM: pontosan egy JSON-objektum, semmi mas: {"tervezetek":[{"nev":"...","tipus":"ebed","modok":["sutes"],"hozzavalok":{"kulcs":150},"lepesek":[{"szoveg":"...","perc":10}]}]}. Ervenyes tipus: reggeli, ebed, vacsora. Ervenyes modok: ' + ALL_MODES.join(', ') + '.';
  try{ AndroidBridge.geminiAsk(prompt); }
  catch(e){ aiPendingMode = ''; workshopBusy = false; workshopMsg = 'A kérés nem indult el ezen az eszközön.'; renderCustom(); }
 }
@@ -3870,7 +3870,7 @@ function renderNotifyBox(){
  const tb = document.getElementById('notifyToggleBtn');
  if(tb) tb.onclick = () => { notifyOn = !notifyOn; saveAll(); if(notifyOn && br){ try{ AndroidBridge.requestNotifyPermission(); }catch(e){} scheduleReminders(); } renderNotifyBox(); };
  const tt = document.getElementById('notifyTestBtn');
- if(tt) tt.onclick = () => { try{ AndroidBridge.notifyNow('Mealbird', 'Ez egy tesztértesítés – az értesítések működnek.'); }catch(e){} };
+ if(tt) tt.onclick = () => { try{ AndroidBridge.notifyNow('MiFőMa', 'Ez egy tesztértesítés – az értesítések működnek.'); }catch(e){} };
 }
 function atTime(dateStr, h){ const d = new Date(dateStr + 'T12:00:00'); d.setHours(h, 0, 0, 0); return d.getTime(); }
 function scheduleReminders(){
@@ -3880,10 +3880,10 @@ function scheduleReminders(){
   const tmr = new Date(Date.now() + 86400000);
   const tmrStr = tmr.getFullYear() + '-' + String(tmr.getMonth() + 1).padStart(2, '0') + '-' + String(tmr.getDate()).padStart(2, '0');
   const expNames = Object.keys(pantryMeta).filter(k => { const mm = pantryMeta[k]; return mm && mm.lejar === tmrStr && (pantry[k] || 0) > 0; }).map(k => DATA.alapanyagok[k] ? DATA.alapanyagok[k].nev : k);
-  if(expNames.length){ let when = atTime(todayStr(), 17); if(when <= now) when = atTime(tmrStr, 8); br.scheduleNotify(101, 'Mealbird – lejárat holnap', 'Holnap lejár: ' + expNames.slice(0, 3).join(', ') + (expNames.length > 3 ? ' és még ' + (expNames.length - 3) + ' tétel' : '') + '. Nézd meg a kamrádban.', when); }
-  if(shopDay >= 0){ const d = new Date(); d.setHours(8, 0, 0, 0); let add = (shopDay - d.getDay() + 7) % 7; if(add === 0 && d.getTime() <= now) add = 7; d.setDate(d.getDate() + add); br.scheduleNotify(102, 'Mealbird – vásárlási nap', 'Ma a vásárlási napod van (' + SHOP_DAY_NAMES[shopDay] + '). A bevásárlólistád az appban kész.', d.getTime()); }
+  if(expNames.length){ let when = atTime(todayStr(), 17); if(when <= now) when = atTime(tmrStr, 8); br.scheduleNotify(101, 'MiFőMa – lejárat holnap', 'Holnap lejár: ' + expNames.slice(0, 3).join(', ') + (expNames.length > 3 ? ' és még ' + (expNames.length - 3) + ' tétel' : '') + '. Nézd meg a kamrádban.', when); }
+  if(shopDay >= 0){ const d = new Date(); d.setHours(8, 0, 0, 0); let add = (shopDay - d.getDay() + 7) % 7; if(add === 0 && d.getTime() <= now) add = 7; d.setDate(d.getDate() + add); br.scheduleNotify(102, 'MiFőMa – vásárlási nap', 'Ma a vásárlási napod van (' + SHOP_DAY_NAMES[shopDay] + '). A bevásárlólistád az appban kész.', d.getTime()); }
   let n = 0;
-  for(const fz of freezer){ if(!fz.terv || n >= 5) continue; const prev = new Date(new Date(fz.terv + 'T12:00:00').getTime() - 86400000); const prevStr = prev.getFullYear() + '-' + String(prev.getMonth() + 1).padStart(2, '0') + '-' + String(prev.getDate()).padStart(2, '0'); const when = atTime(prevStr, 17); if(when > now){ br.scheduleNotify(110 + n, 'Mealbird – felolvasztás', 'Holnapra tervezed: ' + fz.nev + '. Vedd ki ma este a fagyasztóból a hűtőbe.', when); n++; } }
+  for(const fz of freezer){ if(!fz.terv || n >= 5) continue; const prev = new Date(new Date(fz.terv + 'T12:00:00').getTime() - 86400000); const prevStr = prev.getFullYear() + '-' + String(prev.getMonth() + 1).padStart(2, '0') + '-' + String(prev.getDate()).padStart(2, '0'); const when = atTime(prevStr, 17); if(when > now){ br.scheduleNotify(110 + n, 'MiFőMa – felolvasztás', 'Holnapra tervezed: ' + fz.nev + '. Vedd ki ma este a fagyasztóból a hűtőbe.', when); n++; } }
  }catch(e){}
 }
 
@@ -3910,7 +3910,7 @@ function reportAiAsk(){
  if(!(window.AndroidBridge && AndroidBridge.geminiAsk)){ reportMsg = 'Az AI összefoglaló iOS-en egyelőre nincs bekapcsolva – a fenti helyi jelentés az irányadó.'; renderReport(); return; }
  if(!geminiConfigured()){ reportMsg = 'Az AI összefoglaló most nem indítható: a beépített kulcs állapota nem érhető el.'; renderReport(); return; }
  aiPendingMode = 'report'; reportMsg = 'A Gemini összefoglalót készít…'; renderReport();
- try{ AndroidBridge.geminiAsk('Mealbird havi konyhai jelentes osszefoglalo. Kizarolag az alabbi, az app altal szamolt tenyekbol irj egy rovid (legfeljebb 60 szavas), olvasmanyos magyar osszefoglalot. Uj szamot, arat, receptet vagy allitast NE talalj ki. A valasz kizarolag ervenyes JSON legyen: {"szoveg":"..."}\nTENYEK:\n' + reportLocalText()); }
+ try{ AndroidBridge.geminiAsk('MiFőMa havi konyhai jelentes osszefoglalo. Kizarolag az alabbi, az app altal szamolt tenyekbol irj egy rovid (legfeljebb 60 szavas), olvasmanyos magyar osszefoglalot. Uj szamot, arat, receptet vagy allitast NE talalj ki. A valasz kizarolag ervenyes JSON legyen: {"szoveg":"..."}\nTENYEK:\n' + reportLocalText()); }
  catch(e){ aiPendingMode = ''; reportMsg = 'A kérés nem indult el ezen az eszközön.'; renderReport(); }
 }
 function handleReportResult(text){
@@ -3939,7 +3939,7 @@ function printPlanList(){
  const pa = document.getElementById('printArea'); if(!pa) return;
  const plan = buildPlanText(), list = buildListText();
  if(!plan && !list){ showShareMsg('Előbb készíts heti tervet – utána nyomtatható a terv és a lista.'); return; }
- pa.innerHTML = '<h2>Mealbird – heti terv és bevásárlólista</h2><h3>Heti terv</h3><pre>' + sefEsc(plan || 'Nincs heti terv.') + '</pre><h3>Bevásárlólista</h3><pre>' + sefEsc(list || 'Nincs bevásárlólista.') + '</pre>';
+ pa.innerHTML = '<h2>MiFőMa – heti terv és bevásárlólista</h2><h3>Heti terv</h3><pre>' + sefEsc(plan || 'Nincs heti terv.') + '</pre><h3>Bevásárlólista</h3><pre>' + sefEsc(list || 'Nincs bevásárlólista.') + '</pre>';
  document.body.classList.add('printing');
  const done = () => { document.body.classList.remove('printing'); window.removeEventListener('afterprint', done); };
  window.addEventListener('afterprint', done);

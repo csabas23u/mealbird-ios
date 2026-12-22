@@ -1,7 +1,7 @@
 // Mealbird iOS PWA — service worker (VÁZLAT, a Portoló Fejlesztő véglegesíti)
 // Szabály: a CACHE_NEV minden kiadásnál a verziójelölővel együtt nő.
 // A verziójelölő (mealbird-ios-update.json) SOHA nem kerül gyorsítótárba.
-const CACHE_NEV = 'mealbird-ios-v0.1.0';
+const CACHE_NEV = 'mifoma-ios-v0.1.1';
 const MAG_FAJLOK = [
   './',
   './index.html',
