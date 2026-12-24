@@ -1,7 +1,7 @@
 // Mealbird iOS PWA — a szokásos frissítési rend webapp-megfelelője (VÁZLAT)
 // Rend: automatikus verzióellenőrzés induláskor + egygombos frissítés az appból.
 // Verziófegyelem: a beépített APP_IOS_VERZIO = a jelölőfájl iosVerzio mezője = a nyilvántartásban szereplő verzió.
-const APP_IOS_VERZIO = '0.1.0';
+const APP_IOS_VERZIO = '0.1.2';
 const JELOLO_URL = './mealbird-ios-update.json';
 
 if ('serviceWorker' in navigator) {
